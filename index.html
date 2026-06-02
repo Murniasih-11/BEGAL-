@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="BEGAL POCONG: NIGHT OF TAGIHAN - Game endless runner horor-komedi absurd Indonesia 2026. Selamatkan diri dari kejaran Begal Pocong metafisik!">
+  <title>BEGAL POCONG: NIGHT OF TAGIHAN</title>
+  
+  <!-- Google Fonts for Horror Blood & Academic Gothic Sleekness -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=Outfit:wght@300;400;600;700;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <div class="game-wrapper">
+    <!-- MAIN MENU SCREEN -->
+    <section id="menu-screen" class="screen active">
+      <!-- Fog layer backgrounds -->
+      <div class="fog-layer fog-1"></div>
+      <div class="fog-layer fog-2"></div>
+      
+      <div class="menu-header">
+        <div class="academic-logo-tag">ASIH ACADEMIC GABUT PROJECT V2.2026</div>
+        <h1 class="main-logo">BEGAL POCONG</h1>
+        <h2 class="sub-logo">NIGHT OF TAGIHAN</h2>
+        <div class="author-credits">Created by <span class="author-name">ASIH</span></div>
+        <p class="academic-disclaimer">
+          “Sebuah proyek gabut akademis akibat terlalu sering begadang dan mempertanyakan masa depan.”
+        </p>
+      </div>
+
+      <div class="quote-container glassmorphism glow-orange">
+        <div class="quote-symbol">“</div>
+        <p id="quote-text" class="quote-text">
+          Tidak semua yang berkeliaran di malam hari adalah pocong. Sebagian hanyalah mahasiswa yang belum menemukan kepastian karier.
+        </p>
+      </div>
+
+      <div class="menu-input-container glassmorphism glow-orange">
+        <label for="player-name-menu" class="menu-input-label">NAMA MAHASISWA KORBAN:</label>
+        <input type="text" id="player-name-menu" maxlength="15" placeholder="Budi Insomnia" value="Budi Insomnia">
+      </div>
+
+      <div class="menu-actions">
+        <button id="btn-play" class="menu-btn btn-orange glow-orange-btn">PLAY SESSION</button>
+        <button id="btn-leaderboard" class="menu-btn btn-purple">LEADERBOARD</button>
+        <button id="btn-credits" class="menu-btn btn-black">CREDITS</button>
+      </div>
+      
+      <div class="music-toggle-container">
+        <button id="btn-sound-toggle" class="sound-toggle-btn">🔊 MUSIK: ON</button>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD SCREEN -->
+    <section id="leaderboard-screen" class="screen">
+      <div class="modal-box glassmorphism glow-purple">
+        <h2 class="screen-title">KORBAN TERATAS</h2>
+        <p class="modal-sub">Daftar mahasiswa dengan ketahanan malam terlama</p>
+        
+        <div class="table-container">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Peringkat</th>
+                <th>Nama Korban</th>
+                <th>Masa Bertahan</th>
+                <th>Status Akademik</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <button id="btn-close-leaderboard" class="menu-btn btn-purple close-btn">KEMBALI KE REALITAS</button>
+      </div>
+    </section>
+
+    <!-- CREDITS SCREEN -->
+    <section id="credits-screen" class="screen">
+      <div class="modal-box glassmorphism glow-orange">
+        <h2 class="screen-title">DEWAN GABUT</h2>
+        
+        <div class="credits-content">
+          <p class="credits-main-text">
+            “Game ini dibuat oleh <strong class="glow-orange">ASIH</strong> sebagai proyek gabut yang awalnya hanya lelucon, namun berkembang menjadi simulasi penderitaan urban digital tahun 2026.”
+          </p>
+
+          <div class="special-thanks-container">
+            <h3>APRESIASI METAFISIK (SPECIAL THANKS)</h3>
+            <ul class="thanks-list">
+              <li>☕ <span>Kopi Sachet</span> — Bahan bakar sintesis eksistensi</li>
+              <li>⏰ <span>Tugas yang Ditunda</span> — Motivator utama penciptaan karya</li>
+              <li>🦉 <span>Insomnia</span> — Membuka portal kreativitas jam 3 pagi</li>
+              <li>📶 <span>Internet Kos</span> — Setia berjuang meskipun ping 999ms</li>
+              <li>💀 <span>Keresahan Eksistensial</span> — Inspirasi estetika Begal Pocong</li>
+            </ul>
+          </div>
+        </div>
+
+        <button id="btn-close-credits" class="menu-btn btn-orange close-btn">TUTUP PENYESALAN</button>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="gameplay-screen" class="screen">
+      <!-- Canvas for drawing the 2D side-scroller -->
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- HUD OVERLAYS -->
+      <div class="hud-top">
+        <div class="hud-item glassmorphism distance-gauge">
+          <span class="hud-label">Masa Bertahan (Skor):</span>
+          <span id="hud-score" class="hud-value glow-orange">0m</span>
+        </div>
+        <div class="hud-item glassmorphism high-score-gauge">
+          <span class="hud-label font-small">Rekor Terbaik:</span>
+          <span id="hud-highscore" class="hud-value-small">0m</span>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <!-- Boost energy status -->
+        <div class="hud-item glassmorphism boost-gauge-container">
+          <div class="boost-meta">
+            <span class="hud-label">TURBO MAHASISWA (SHIFT):</span>
+            <span id="boost-status" class="boost-status-text glow-orange">SIAP</span>
+          </div>
+          <div class="boost-bar-bg">
+            <div id="boost-bar-fill" class="boost-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Tension meter indicating how close the Begal Pocong is -->
+        <div class="hud-item glassmorphism tension-gauge-container">
+          <div class="tension-meta">
+            <span class="hud-label">JARAK BEGAL POCONG:</span>
+            <span id="tension-status" class="tension-status-text glow-purple">AMAN</span>
+          </div>
+          <div class="tension-bar-bg">
+            <div id="tension-bar-fill" class="tension-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tutorial overlays (briefly visible) -->
+      <div id="tutorial-overlay" class="tutorial-overlay">
+        <div class="tut-keys">
+          <div class="key-row"><span class="key-cap">W</span> / <span class="key-cap">↑</span> / <span class="key-cap">SPACE</span> = Lompat</div>
+          <div class="key-row"><span class="key-cap">A</span> / <span class="key-cap">←</span> = Mundur (Brake)</div>
+          <div class="key-row"><span class="key-cap">D</span> / <span class="key-cap">→</span> = Maju</div>
+          <div class="key-row"><span class="key-cap">SHIFT</span> / <span class="key-cap">TAP SCREEN</span> = TURBO MAHASISWA</div>
+        </div>
+        <p class="tut-msg glow-orange animate-pulse">“Semoga langkahmu lebih cepat daripada kejaran Begal Pocong.”</p>
+      </div>
+
+      <!-- Mobile Touch Controls overlay (shows on touchscreen devices) -->
+      <div class="mobile-controls">
+        <button id="mobile-left" class="mobile-btn">◀</button>
+        <div class="mobile-center-actions">
+          <button id="mobile-boost" class="mobile-btn boost-btn-m">TURBO</button>
+          <button id="mobile-jump" class="mobile-btn jump-btn-m">LOMPAT</button>
+        </div>
+        <button id="mobile-right" class="mobile-btn">▶</button>
+      </div>
+    </section>
+
+    <!-- GAME OVER SCREEN -->
+    <section id="gameover-screen" class="screen">
+      <div class="gameover-box glassmorphism glow-orange">
+        <h2 class="gameover-title">DIAGNOSIS KEGAGALAN</h2>
+        <div class="gameover-skull">💀</div>
+        <p id="gameover-quote" class="gameover-quote">
+          “Kewarasanmu hilang, tetapi yang lebih tragis adalah optimisme masa depanmu.”
+        </p>
+
+        <div class="final-stats">
+          <div class="stat-row">
+            <span>Jarak Terkejar:</span>
+            <span id="final-score" class="final-val glow-orange">0 meter</span>
+          </div>
+          <div class="stat-row">
+            <span>Begal Pocong Pengejar:</span>
+            <span id="pocong-type-tag" class="final-val glow-purple">Pocong Begal Syariah</span>
+          </div>
+          <div class="stat-row">
+            <span>Predikat Akademis:</span>
+            <span id="academic-rank" class="final-val text-orange">Cukup Cemas</span>
+          </div>
+        </div>
+
+        <!-- Name Input for Leaderboard if eligible -->
+        <div id="highscore-input-container" class="highscore-input-container">
+          <p class="new-record-tag animate-pulse">REKOR BERTAHAN BARU!</p>
+          <label for="player-name-input">Masukkan Inisial Korban:</label>
+          <div class="input-row">
+            <input type="text" id="player-name-input" maxlength="15" placeholder="Budi Insomnia" value="Budi Insomnia">
+            <button id="btn-save-score" class="menu-btn btn-orange btn-small">SIMPAN REKOR</button>
+          </div>
+        </div>
+
+        <div class="gameover-actions">
+          <button id="btn-retry" class="menu-btn btn-orange glow-orange-btn">RE-KONTRAK HIDUP (RETRY)</button>
+          <button id="btn-back-menu" class="menu-btn btn-black">MENYERAH KE MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- High score feedback banner (triggered briefly during gameplay) -->
+    <div id="glitch-banner" class="glitch-banner-overlay">
+      <div class="banner-content">METAFISIK TERCAPAI</div>
+      <div class="banner-sub">“Engkau berhasil melewati malam tanpa menjadi studi kasus kriminalitas metafisik.”</div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
